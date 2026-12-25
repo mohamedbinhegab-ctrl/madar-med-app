@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/madar-med-app/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2246da">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مدار الطب">
+  <meta name="description" content="مدار الطب للتدريب على الحالات الافتراضية ومراجعة المعلومات الطبية">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icons/Icon-512.png">
+  <title>مدار الطب — Madar Med</title>
+  <style>
+    body {margin:0;background:#1834b6;color:white;font:16px sans-serif}
+    main {position:fixed;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;background:radial-gradient(ellipse at 20% 0%,#447eff 0%,#2246da 53%,#132a97)}
+    main img {border-radius: 22px;box-shadow:0 12px 42px #10218f70}
+    h2 {font-size:26px;margin:18px 0 22px}
+    p {font-size:14px;color:#e4ecff}
+    .loader {width:148px;height:5px;border-radius:8px;overflow:hidden;background:#ffffff42}
+    .loader:before {display:block;content:"";background:#72ffeb;border-radius:8px;height:100%;width:45%;animation:slide 1.3s ease-in-out infinite alternate}
+    @keyframes slide {from{transform:translateX(0)}to{transform:translateX(-123%)}}
+    @media (prefers-reduced-motion:reduce){.loader:before{animation:none;width:100%}}
+
+  </style>
+</head>
+<body>
+  <main><img src="icons/Icon-192.png" width="88" height="88" alt="">
+    <h2>مدار الطب</h2><div class="loader" role="progressbar" aria-label="جارٍ التحميل"></div>
+    <p>للتعليم فقط • حالات افتراضية</p>
+    <noscript>يتطلب التشغيل تفعيل JavaScript</noscript>
+  </main>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      document.querySelector('main')?.remove();
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./offline.js').catch(console.warn);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
